@@ -234,11 +234,10 @@ async function showJoin(){
   return;
  }
 
- const {data,error}=await db
-  .from('game_rooms')
-  .select('id,status')
-  .eq('pin',pin)
-  .maybeSingle();
+ const {data,error}=await db.rpc(
+  'find_game_room',
+  {p_pin:pin}
+);
 
  if(error){
   message.textContent='Xəta: '+error.message;
