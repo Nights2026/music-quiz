@@ -27,10 +27,13 @@ button{background:#ffd166;font-weight:bold}
 </div>
 </main>
   <script>
-document.getElementById('create').onclick = function(){
-  alert('Düymə işləyir!');
-}
-  ;
+window.addEventListener('DOMContentLoaded', function() {
+  const btn = document.getElementById('create');
+
+  btn.addEventListener('click', function() {
+    alert('Düymə işləyir!');
+  });
+});
 </script>
 </body>
 </html>
