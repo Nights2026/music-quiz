@@ -225,6 +225,19 @@ async function showHost(){
   İştirakçılar gözlənilir...
 </div>
  `;
+ const {data:players,error:playersError}=await db
+  .from('players')
+  .select('nickname')
+  .eq('room_id',room.id);
+
+const playerBox=document.getElementById('hostPlayers');
+
+if(players && players.length){
+  playerBox.textContent='İştirakçılar: '+
+    players.map(p=>p.nickname).join(', ');
+}else{
+  playerBox.textContent='Hələ iştirakçı yoxdur.';
+}
 }
 
 async function showJoin(){
