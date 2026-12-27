@@ -5,171 +5,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azərbaycan Musiqi Quiz</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#10152f,#263b72);
-  color: white;
-  text-align: center;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101329;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
-.container {
-  max-width: 500px;
-  margin: 35px auto;
-  background: #ffffff14;
-  padding: 25px;
-  border-radius: 20px;
+header{padding:28px 15px}
+h1{font-size:30px;color:#ffd166}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{
+ background:#202746;border-radius:18px;
+ padding:22px;margin:16px 0;
 }
-h1 { color: #ffd166; }
-button {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border: 0;
-  border-radius: 12px;
-  font-size: 17px;
-  cursor: pointer;
+button{
+ background:#ffd166;color:#17182c;
+ border:0;border-radius:12px;
+ padding:14px 22px;font-size:16px;
+ font-weight:bold;margin:8px;cursor:pointer;
 }
-.answer { background: white; color: #17213d; }
-.answer:disabled { opacity: .8; }
-#next { background: #ffd166; color: #17213d; }
-#result { font-size: 24px; color: #ffd166; }
+button:disabled{opacity:.5}
+select,input{
+ width:100%;padding:14px;margin:10px 0;
+ border:0;border-radius:10px;font-size:16px;
+}
+.option{
+ display:block;width:100%;background:#35436c;
+ color:white;margin:10px 0;
+}
+#status{color:#9fe7b0;white-space:pre-wrap}
+.small{color:#b9c3df;font-size:14px}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>🎵 MUSİQİ QUIZ</h1>
-<p>Azərbaycan musiqisini nə qədər tanıyırsan?</p>
-<div id="game">
-<h2 id="question"></h2>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button id="next" onclick="nextQuestion()" hidden>
-Növbəti sual →
-</button>
-</div>
-<div id="result"></div>
-</div>
+
+<header>
+ <h1>🎵 AZƏRBAYCAN MUSİQİ QUIZ</h1>
+ <p>Canlı musiqi viktorinası</p>
+</header>
+
+<main>
+ <section class="panel">
+  <h2>🎮 Oyuna xoş gəlmisiniz!</h2>
+  <p class="small">Viktorinanı seç və oyuna hazırlaş.</p>
+  <button onclick="loadData()">Məlumatları yenilə</button>
+  <p id="status">Supabase bağlantısı yoxlanılır...</p>
+ </section>
+
+ <section class="panel">
+  <h2>📚 Viktorinalar</h2>
+  <select id="quizList">
+   <option value="">Viktorina seçin</option>
+  </select>
+  <button onclick="loadQuestions()">Sualları göstər</button>
+  <p id="questionCount" class="small"></p>
+ </section>
+
+ <section class="panel">
+  <h2>🎤 Aparıcı paneli</h2>
+  <p class="small">Oyun idarəetməsi növbəti mərhələdə aktivləşdiriləcək.</p>
+  <button onclick="showHost()">Aparıcı bölməsi</button>
+  <div id="hostArea"></div>
+ </section>
+
+ <section class="panel">
+  <h2>📱 İştirakçı bölməsi</h2>
+  <input id="nickname" placeholder="Adınızı daxil edin">
+  <input id="pin" placeholder="6 rəqəmli PIN" maxlength="6">
+  <button onclick="showJoin()">Oyuna qoşul</button>
+  <p id="joinMessage"></p>
+ </section>
+
+ <section class="panel">
+  <h2>🏆 TOP 20</h2>
+  <p class="small">Canlı reytinq növbəti mərhələdə aktivləşdiriləcək.</p>
+ </section>
+</main>
 
 <script>
-const questions = [
-{
-q:"Azərbaycanın milli musiqi aləti hansıdır?",
-a:["Tar","Gitara","Skripka","Piano"],
-c:0
-},
-{
-q:"Üzeyir Hacıbəylinin məşhur operası hansıdır?",
-a:["Leyli və Məcnun","Arşın mal alan","O olmasın, bu olsun","Koroğlu"],
-c:0
-},
-{
-q:"Müslüm Maqomayev hansı sahədə məşhurdur?",
-a:["Rəssamlıq","Müğənnilik","İdman","Memarlıq"],
-c:1
-},
-{
-q:"Azərbaycanın ilk Avroviziya qalibi kimdir?",
-a:["Aysel","Eldar və Nigar","Səmra","Tünzalə"],
-c:1
-},
-{
-q:"Qarabağ şikəstəsi hansı musiqi janrına aiddir?",
-a:["Muğam","Caz","Rok","Pop"],
-c:0
-},
-{
-q:"Məşhur Azərbaycan caz musiqiçisi kimdir?",
-a:["Vaqif Mustafazadə","Rəşid Behbudov","Bülbül","Polad Bülbüloğlu"],
-c:0
-},
-{
-q:"Sarı gəlin hansı musiqi nümunəsidir?",
-a:["Xalq mahnısı","Opera","Rok","Himn"],
-c:0
-},
-{
-q:"Rəşid Behbudov hansı sənəti ilə tanınıb?",
-a:["Müğənni","Bəstəkar","Dirijor","Rəssam"],
-c:0
-},
-{
-q:"Azərbaycan Dövlət Himninin musiqisinin müəllifi kimdir?",
-a:["Qara Qarayev","Üzeyir Hacıbəyli","Fikrət Əmirov","Arif Məlikov"],
-c:1
-},
-{
-q:"Qaval hansı musiqi alətidir?",
-a:["Zərb aləti","Simli alət","Nəfəs aləti","Klavişli alət"],
-c:0
-}
-];
+const SUPABASE_URL =
+'https://ymhzcqbaikrwygpcpzib.supabase.co';
 
-let current = 0;
-let score = 0;
-let answered = false;
+const SUPABASE_KEY =
+'sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg';
 
-function showQuestion() {
-  answered = false;
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("next").hidden = true;
-  document.getElementById("question").textContent =
-    (current+1)+". "+questions[current].q;
+const db = window.supabase.createClient(
+ SUPABASE_URL,SUPABASE_KEY
+);
 
-  const area = document.getElementById("answers");
-  area.innerHTML = "";
+let quizzes=[];
+let questions=[];
 
-  questions[current].a.forEach((answer,index) => {
-    const btn = document.createElement("button");
-    btn.className = "answer";
-    btn.textContent = answer;
-    btn.onclick = () => chooseAnswer(index,btn);
-    area.appendChild(btn);
-  });
-}
+async function loadData(){
+ const status=document.getElementById('status');
+ status.textContent='Bağlantı yoxlanılır...';
 
-function chooseAnswer(index,btn) {
-  if(answered) return;
-  answered = true;
+ try{
+  const {data,error}=await db
+   .from('quizzes')
+   .select('id,title,description,is_active')
+   .eq('is_active',true);
 
-  const correct = questions[current].c;
-  const buttons = document.querySelectorAll(".answer");
+  if(error) throw error;
 
-  buttons.forEach((b,i) => {
-    b.disabled = true;
-    if(i === correct) b.style.background = "#69db91";
-    if(i === index && index !== correct)
-      b.style.background = "#ff8585";
+  quizzes=data||[];
+
+  const list=document.getElementById('quizList');
+  list.innerHTML='<option value="">Viktorina seçin</option>';
+
+  quizzes.forEach(q=>{
+   const option=document.createElement('option');
+   option.value=q.id;
+   option.textContent=q.title;
+   list.appendChild(option);
   });
 
-  if(index === correct) {
-    score++;
-    document.getElementById("feedback").textContent =
-      "🎉 Düzgün cavab!";
-  } else {
-    document.getElementById("feedback").textContent =
-      "❌ Düzgün cavab: "+questions[current].a[correct];
-  }
+  status.textContent=
+   'Bağlantı uğurludur! ✓\nViktorinalar: '+quizzes.length;
 
-  document.getElementById("next").hidden = false;
+ }catch(error){
+  status.textContent='Xəta: '+error.message;
+ }
 }
 
-function nextQuestion() {
-  current++;
-  if(current < questions.length) {
-    showQuestion();
-  } else {
-    document.getElementById("game").style.display = "none";
-    document.getElementById("result").innerHTML =
-      "🏆 Viktorina bitdi!<br>Sənin xalın: "+
-      score+" / "+questions.length+
-      "<br><br><button onclick='location.reload()'>Yenidən başla</button>";
+async function loadQuestions(){
+ const id=document.getElementById('quizList').value;
+ if(!id){
+  alert('Əvvəl viktorina seçin');
+  return;
+ }
+
+ const {data,error}=await db
+  .from('questions')
+  .select('id,question_text,audio_url,options,points,time_limit,order_no')
+  .eq('quiz_id',id)
+  .order('order_no');
+
+ if(error){
+  alert('Xəta: '+error.message);
+  return;
+ }
+
+ questions=data||[];
+
+ document.getElementById('questionCount').textContent=
+  'Tapılan suallar: '+questions.length;
+
+ const area=document.getElementById('hostArea');
+ area.innerHTML='';
+
+ questions.forEach((q,i)=>{
+  const card=document.createElement('div');
+  card.className='panel';
+
+  const title=document.createElement('h3');
+  title.textContent=(i+1)+'. '+q.question_text;
+  card.appendChild(title);
+
+  if(q.audio_url){
+   const audio=document.createElement('audio');
+   audio.controls=true;
+   audio.src=q.audio_url;
+   audio.style.width='100%';
+   card.appendChild(audio);
   }
+
+  const options=Array.isArray(q.options)
+   ? q.options
+   : Object.values(q.options||{});
+
+  options.forEach(option=>{
+   const b=document.createElement('button');
+   b.className='option';
+   b.textContent=typeof option==='string'
+    ? option : JSON.stringify(option);
+   card.appendChild(b);
+  });
+
+  const info=document.createElement('p');
+  info.className='small';
+  info.textContent=q.points+' xal | '+q.time_limit+' saniyə';
+  card.appendChild(info);
+
+  area.appendChild(card);
+ });
 }
 
-showQuestion();
+function showHost(){
+ document.getElementById('hostArea').textContent=
+ 'Aparıcı paneli hazırlanır. Viktorina məlumatları yüklənə bilər.';
+}
+
+async function showJoin(){
+ const pin=document.getElementById('pin').value.trim();
+ const name=document.getElementById('nickname').value.trim();
+ const message=document.getElementById('joinMessage');
+
+ if(!/^[0-9]{6}$/.test(pin)||!name){
+  message.textContent='Ad və düzgün PIN daxil edin.';
+  return;
+ }
+
+ const {data,error}=await db
+  .from('game_rooms')
+  .select('id,status')
+  .eq('pin',pin)
+  .maybeSingle();
+
+ if(error){
+  message.textContent='Xəta: '+error.message;
+  return;
+ }
+
+ if(!data){
+  message.textContent='Belə oyun PIN-i tapılmadı.';
+  return;
+ }
+
+ message.textContent=
+  'Oyun tapıldı! Status: '+data.status+
+  '. İştirakçı qeydiyyatı növbəti mərhələdə aktivləşdiriləcək.';
+}
+
+loadData();
 </script>
 </body>
 </html>
