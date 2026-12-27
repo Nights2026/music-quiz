@@ -137,7 +137,7 @@ async function loadQuestions(){
  }
 
  const {data,error}=await db
-  .from('questions')
+  .from('quiz_questions_public')
   .select('id,question_text,audio_url,options,points,time_limit,order_no')
   .eq('quiz_id',id)
   .order('order_no');
