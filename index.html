@@ -192,9 +192,36 @@ async function loadQuestions(){
  });
 }
 
-function showHost(){
- document.getElementById('hostArea').textContent=
- 'Aparıcı paneli hazırlanır. Viktorina məlumatları yüklənə bilər.';
+async function showHost(){
+ const quizId=document.getElementById('quizList').value;
+ const area=document.getElementById('hostArea');
+
+ if(!quizId){
+  alert('Əvvəl viktorina seçin!');
+  return;
+ }
+
+ area.textContent='Oyun otağı yaradılır...';
+
+ const {data,error}=await db.rpc(
+  'create_quiz_room',
+  {p_quiz_id:Number(quizId)}
+ );
+
+ if(error){
+  area.textContent='Xəta: '+error.message;
+  return;
+ }
+
+ const room=data[0];
+
+ area.innerHTML=`
+  <h2>🎮 Oyun otağı hazırdır!</h2>
+  <h1 style="color:#ffd166;font-size:42px">
+   ${room.room_pin}
+  </h1>
+  <p>Bu PIN-i iştirakçılara verin.</p>
+ `;
 }
 
 async function showJoin(){
