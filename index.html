@@ -235,24 +235,29 @@ async function showJoin(){
  }
 
  const {data,error}=await db.rpc(
-  'find_game_room',
-  {p_pin:pin}
+  'join_game_room',
+  {
+    p_pin:pin,
+    p_nickname:name
+  }
 );
 
- if(error){
+if(error){
   message.textContent='Xəta: '+error.message;
   return;
- }
-
- if(!data){
-  message.textContent='Belə oyun PIN-i tapılmadı.';
-  return;
- }
-
- message.textContent=
-  'Oyun tapıldı! Status: '+data.status+
-  '. İştirakçı qeydiyyatı növbəti mərhələdə aktivləşdiriləcək.';
 }
+
+if(!data){
+  message.textContent='Qeydiyyat alınmadı!';
+  return;
+}
+
+localStorage.setItem('player_id',data.player_id);
+localStorage.setItem('room_id',data.room_id);
+localStorage.setItem('session_token',data.session_token);
+
+message.textContent=
+  'Oyuna uğurla qoşuldunuz, '+data.nickname+'! Qeydiyyat tamamlandı.';
 
 loadData();
 </script>
