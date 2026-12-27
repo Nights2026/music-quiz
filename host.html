@@ -29,9 +29,18 @@ button{background:#ffd166;font-weight:bold}
   <script>
 window.addEventListener('DOMContentLoaded', function() {
   const btn = document.getElementById('create');
+  const name = document.getElementById('hostName');
+  const pin = document.getElementById('pin');
+  const status = document.getElementById('status');
 
   btn.addEventListener('click', function() {
-    alert('Düymə işləyir!');
+    if (!name.value.trim()) {
+      alert('Aparıcının adını yazın!');
+      return;
+    }
+
+    pin.textContent = 'Ad qəbul edildi: ' + name.value.trim();
+    status.textContent = 'Növbəti mərhələyə hazırsınız!';
   });
 });
 </script>
