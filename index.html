@@ -238,6 +238,16 @@ if(players && players.length){
 }else{
   playerBox.textContent='Hələ iştirakçı yoxdur.';
 }
+ setInterval(async()=>{
+  const {data:updatedPlayers}=await db
+    .from('players')
+    .select('nickname')
+    .eq('room_id',room.id);
+
+  playerBox.textContent=updatedPlayers?.length
+    ? 'İştirakçılar: '+updatedPlayers.map(p=>p.nickname).join(', ')
+    : 'Hələ iştirakçı yoxdur.';
+},3000);
 }
 
 async function showJoin(){
