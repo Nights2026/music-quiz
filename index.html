@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azərbaycan Musiqi Quiz</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#10152f,#263b72);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  max-width: 500px;
+  margin: 35px auto;
+  background: #ffffff14;
+  padding: 25px;
+  border-radius: 20px;
+}
+h1 { color: #ffd166; }
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.answer { background: white; color: #17213d; }
+.answer:disabled { opacity: .8; }
+#next { background: #ffd166; color: #17213d; }
+#result { font-size: 24px; color: #ffd166; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎵 MUSİQİ QUIZ</h1>
+<p>Azərbaycan musiqisini nə qədər tanıyırsan?</p>
+<div id="game">
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" onclick="nextQuestion()" hidden>
+Növbəti sual →
+</button>
+</div>
+<div id="result"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"Azərbaycanın milli musiqi aləti hansıdır?",
+a:["Tar","Gitara","Skripka","Piano"],
+c:0
+},
+{
+q:"Üzeyir Hacıbəylinin məşhur operası hansıdır?",
+a:["Leyli və Məcnun","Arşın mal alan","O olmasın, bu olsun","Koroğlu"],
+c:0
+},
+{
+q:"Müslüm Maqomayev hansı sahədə məşhurdur?",
+a:["Rəssamlıq","Müğənnilik","İdman","Memarlıq"],
+c:1
+},
+{
+q:"Azərbaycanın ilk Avroviziya qalibi kimdir?",
+a:["Aysel","Eldar və Nigar","Səmra","Tünzalə"],
+c:1
+},
+{
+q:"Qarabağ şikəstəsi hansı musiqi janrına aiddir?",
+a:["Muğam","Caz","Rok","Pop"],
+c:0
+},
+{
+q:"Məşhur Azərbaycan caz musiqiçisi kimdir?",
+a:["Vaqif Mustafazadə","Rəşid Behbudov","Bülbül","Polad Bülbüloğlu"],
+c:0
+},
+{
+q:"Sarı gəlin hansı musiqi nümunəsidir?",
+a:["Xalq mahnısı","Opera","Rok","Himn"],
+c:0
+},
+{
+q:"Rəşid Behbudov hansı sənəti ilə tanınıb?",
+a:["Müğənni","Bəstəkar","Dirijor","Rəssam"],
+c:0
+},
+{
+q:"Azərbaycan Dövlət Himninin musiqisinin müəllifi kimdir?",
+a:["Qara Qarayev","Üzeyir Hacıbəyli","Fikrət Əmirov","Arif Məlikov"],
+c:1
+},
+{
+q:"Qaval hansı musiqi alətidir?",
+a:["Zərb aləti","Simli alət","Nəfəs aləti","Klavişli alət"],
+c:0
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").hidden = true;
+  document.getElementById("question").textContent =
+    (current+1)+". "+questions[current].q;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  questions[current].a.forEach((answer,index) => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = answer;
+    btn.onclick = () => chooseAnswer(index,btn);
+    area.appendChild(btn);
+  });
+}
+
+function chooseAnswer(index,btn) {
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].c;
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((b,i) => {
+    b.disabled = true;
+    if(i === correct) b.style.background = "#69db91";
+    if(i === index && index !== correct)
+      b.style.background = "#ff8585";
+  });
+
+  if(index === correct) {
+    score++;
+    document.getElementById("feedback").textContent =
+      "🎉 Düzgün cavab!";
+  } else {
+    document.getElementById("feedback").textContent =
+      "❌ Düzgün cavab: "+questions[current].a[correct];
+  }
+
+  document.getElementById("next").hidden = false;
+}
+
+function nextQuestion() {
+  current++;
+  if(current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("result").innerHTML =
+      "🏆 Viktorina bitdi!<br>Sənin xalın: "+
+      score+" / "+questions.length+
+      "<br><br><button onclick='location.reload()'>Yenidən başla</button>";
+  }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
