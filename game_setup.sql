@@ -37,32 +37,15 @@ alter table public.quiz_live_questions enable row level security;
 alter table public.quiz_live_state enable row level security;
 alter table public.quiz_live_answers enable row level security;
 
--- 20 sual: aktiv Azərbaycan musiqi viktorinasına yalnız bir dəfə əlavə olunur.
+-- Test üçün 2 sual saxlanılır; 3-cü və sonrakı suallar silinir.
+delete from public.quiz_live_questions where question_no > 2;
 insert into public.quiz_live_questions
 (quiz_id, question_no, question_text, option_a, option_b, option_c, option_d, correct_option)
 select q.id, v.question_no, v.question_text, v.option_a, v.option_b, v.option_c, v.option_d, v.correct_option
 from public.quizzes q
 cross join (values
 (1,'“Sarı gəlin” hansı musiqi nümunəsidir?','Xalq mahnısı','Muğam','Rəqs musiqisi','Marş','A'),
-(2,'Üzeyir Hacıbəylinin ilk operası hansıdır?','Koroğlu','Leyli və Məcnun','Əsli və Kərəm','Arşın mal alan','B'),
-(3,'“Koroğlu” operasının bəstəkarı kimdir?','Qara Qarayev','Fikrət Əmirov','Üzeyir Hacıbəyli','Tofiq Quliyev','C'),
-(4,'“Qaragilə” hansı janra aiddir?','Xalq mahnısı','Simfoniya','Opera','Balet','A'),
-(5,'Azərbaycanın ilk milli operası hansıdır?','Koroğlu','Leyli və Məcnun','Sevil','Nizami','B'),
-(6,'“Şur” nədir?','Rəqs','Muğam dəstgahı','Alət','Opera','B'),
-(7,'Qara Qarayev hansı sahədə tanınmış bəstəkardır?','Klassik musiqi','Yalnız caz','Yalnız rok','Elektron musiqi','A'),
-(8,'Tar hansı musiqi alətidir?','Nəfəsli','Zərb','Simli','Klavişli','C'),
-(9,'Kamança hansı alətlə ifa olunur?','Yayla','Çubuqla','Barmaqlarla','Nəfəs ilə','A'),
-(10,'“Arşın mal alan” əsərinin müəllifi kimdir?','Müslüm Maqomayev','Üzeyir Hacıbəyli','Qara Qarayev','Fikrət Əmirov','B'),
-(11,'“Sənsiz” romansının bəstəkarı kimdir?','Fikrət Əmirov','Tofiq Quliyev','Rauf Hacıyev','Emin Sabitoğlu','A'),
-(12,'Azərbaycan muğamında “Rast” nədir?','Muğam','Alət','Mahnı qrupu','Rəqs','A'),
-(13,'“Ayrılıq” mahnısının sözlərinin müəllifi kimdir?','Mikayıl Müşfiq','Fərhad İbrahimov','Rəsul Rza','Səməd Vurğun','B'),
-(14,'“Cücələrim” mahnısının bəstəkarı kimdir?','Qəmbər Hüseynli','Tofiq Quliyev','Vasif Adıgözəlov','Emin Sabitoğlu','A'),
-(15,'Azərbaycan Dövlət Himninin musiqisi kimə məxsusdur?','Qara Qarayev','Üzeyir Hacıbəyli','Fikrət Əmirov','Niyazi','B'),
-(16,'“Yallı” ənənəvi olaraq necə ifa olunur?','Tək solo','Dairəvi/sıralı kollektiv rəqs','Yalnız xorla','Orkestrsiz opera','B'),
-(17,'“Nəva” hansı musiqi ənənəsinə aiddir?','Muğam','Caz','Rok','Estrada','A'),
-(18,'“Gəl ey səhər” mahnısının bəstəkarı kimdir?','Emin Sabitoğlu','Qara Qarayev','Üzeyir Hacıbəyli','Niyazi','A'),
-(19,'Azərbaycan musiqisində balaban hansı növ alətdir?','Simli','Nəfəsli','Zərb','Klavişli','B'),
-(20,'“Leyli və Məcnun” operası ilk dəfə hansı ildə səhnələşdirilib?','1908','1918','1928','1938','A')
+(2,'Üzeyir Hacıbəylinin ilk operası hansıdır?','Koroğlu','Leyli və Məcnun','Əsli və Kərəm','Arşın mal alan','B')
 ) as v(question_no,question_text,option_a,option_b,option_c,option_d,correct_option)
 where q.is_active = true
 on conflict (quiz_id, question_no) do nothing;
