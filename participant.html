@@ -34,7 +34,7 @@ async function refreshGame(){
  if(error){$('answerMessage').textContent='Oyun yenilənmədi: '+error.message;return;}
  if(data.state==='waiting')return;
  $('gamePanel').hidden=false;
- if(data.state==='finished'){$('gameTitle').textContent='Oyun bitdi';$('gameQuestion').textContent='Bütün suallar tamamlandı.';$('answerOptions').replaceChildren();return;}
+ if(data.state==='finished'){$('gameTitle').textContent='Oyun bitdi';$('gameQuestion').textContent='Viktorina tamamlandı. Yekun nəticələr aparıcı panelində göstərilir.';$('answerOptions').replaceChildren();return;}
  const q=data.current;if(!q)return;
  if(currentQuestionNo!==q.question_no){currentQuestionNo=q.question_no;hasAnswered=false;$('answerMessage').textContent='';$('gameTitle').textContent='Sual '+q.question_no;$('gameQuestion').textContent=q.question;$('answerOptions').replaceChildren();Object.entries(q.options).forEach(([key,value])=>{const b=document.createElement('button');b.textContent=key+'. '+value;b.onclick=async()=>{if(hasAnswered)return;hasAnswered=true;const {data:result,error:answerError}=await db.rpc('submit_quiz_answer',{p_pin:pin,p_nickname:nickname,p_answer:key});$('answerMessage').textContent=answerError?'Xəta: '+answerError.message:(result.accepted?'Cavab qəbul edildi.':'Bu suala artıq cavab vermisiniz.');Array.from($('answerOptions').children).forEach(x=>x.disabled=true);};$('answerOptions').append(b);});}
 }
