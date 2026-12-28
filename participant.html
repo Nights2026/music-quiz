@@ -6,6 +6,24 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(ellipse at 50% 0%,#174a3a 0%,#102b2a 42%,#081722 100%);color:#fff;font-family:Arial,sans-serif;position:relative;isolation:isolate}body:before,body:after{content:'🎄  ✨  🔴  🟡  🎄  ✨  🔴  🟡  🎄';position:fixed;left:0;right:0;text-align:center;font-size:clamp(18px,3vw,32px);letter-spacing:clamp(3px,1.5vw,18px);opacity:.72;pointer-events:none;z-index:-1;text-shadow:0 2px 12px #000}body:before{top:8px}body:after{bottom:8px}main{max-width:620px;margin:auto}.panel{background:#202746;border-radius:16px;padding:22px;margin:16px 0}h1{color:#ffd166}input,button{width:100%;padding:15px;margin:9px 0;border:0;border-radius:10px;font-size:17px}button{background:#ffd166;color:#17182c;font-weight:bold;cursor:pointer;text-align:left}#answerOptions button{display:block;text-align:left;padding-left:18px}button:disabled{opacity:.55}#message{white-space:pre-wrap;color:#9fe7b0}#roomPin{font-size:38px;color:#ffd166}li{padding:7px}.muted{color:#b9c3df}#gameQuestion{font-size:clamp(25px,5vw,38px);font-weight:800;line-height:1.25}#gameTitle{color:#ffd166}#answerOptions button{font-size:clamp(19px,4vw,24px);padding:17px 18px;margin:8px 0;border:2px solid #526184}
+
+/* NEW YEAR PREMIUM THEME */
+body{min-height:100vh;padding:clamp(18px,4vw,36px);background:radial-gradient(ellipse at 50% -10%,#247653 0%,#123c32 38%,#071923 100%);font-family:system-ui,Arial,sans-serif}
+body:before,body:after{content:"✦  🎄  ✨  ❄  🥂  ❄  ✨  🎄  ✦";color:#ffe6a6;opacity:.86;text-shadow:0 0 18px rgba(255,209,102,.42);letter-spacing:clamp(4px,1.7vw,20px)}
+main{max-width:680px;padding-top:8px}
+h1{color:#ffe19a;text-align:center;text-shadow:0 3px 18px rgba(255,190,70,.25);font-size:clamp(27px,5vw,38px)}
+.panel{background:linear-gradient(145deg,rgba(24,59,57,.95),rgba(14,31,48,.97));border:1px solid rgba(255,220,145,.32);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.panel h2{color:#fff0c7}
+input{background:#f8f5e9;color:#142b2a;border:2px solid transparent;box-shadow:0 5px 18px rgba(0,0,0,.12);outline:none}
+input:focus{border-color:#f6c85f}
+button{background:linear-gradient(135deg,#fff0bd,#f5bd4e 60%,#d99426);color:#1d2b25;border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 22px rgba(218,157,45,.2);transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#roomPin{color:#ffe19a;letter-spacing:7px;text-shadow:0 0 22px rgba(255,209,102,.28)}
+#message,#answerMessage{color:#baf4c9}
+#gameTitle{color:#ffe19a}
+#answerOptions button{background:linear-gradient(135deg,#214c4a,#17314b);color:#fff;border:1px solid rgba(255,224,160,.35);border-radius:15px;box-shadow:0 7px 18px rgba(0,0,0,.18)}
+#players li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin:6px 0;padding:10px 13px}
+
 </style></head>
 <body><main>
 <h1>🎵 Azərbaycan Musiqi Quiz</h1>
