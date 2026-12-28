@@ -55,7 +55,7 @@ button:hover{filter:brightness(1.08);transform:translateY(-2px)}
 <main>
 <div style="color:#fff;font-size:clamp(24px,4.4vw,58px);font-weight:900;text-align:center;line-height:1.2;margin:0 0 10px;text-shadow:0 3px 18px #000">Dünya Azərbaycanlılarının Həmrəylik Gününüz və</div>
 <div style="color:#fff;font-size:clamp(28px,5vw,64px);font-weight:900;text-align:center;line-height:1.15;margin:0 0 12px;text-shadow:0 3px 18px #000">Yeni iliniz mübarək!</div>
-<div style="color:#ffd166;font-size:clamp(90px,22vw,260px);font-weight:900;text-align:center;line-height:1;margin:0 0 28px;text-shadow:0 5px 28px #000">2027</div>
+<div id="yearText" style="color:#ffd166;font-size:clamp(90px,22vw,260px);font-weight:900;text-align:center;line-height:1;margin:0 0 28px;text-shadow:0 5px 28px #000;transition:opacity .65s ease,transform .65s ease">2026</div>
 <div style="position:fixed;right:18px;bottom:12px;color:rgba(255,255,255,.72);font-size:clamp(12px,1.4vw,18px);font-weight:700;letter-spacing:.4px;text-shadow:0 2px 8px #000;z-index:5;pointer-events:none">Powered by Aslan Kəngərli</div>
 
 <section id="connect" class="connect"><h1>TV ekranı hazırdır</h1><p>Aparıcıdan aldığınız 4 rəqəmli PIN-i daxil edin.</p><input id="pin" inputmode="numeric" maxlength="4" placeholder="4 rəqəmli PIN"><button id="connectBtn">Ekranı qoş</button><p id="status">Aparıcının PIN-i gözlənilir...</p><div id="joinQr" style="display:none;margin:20px auto;background:#fff;padding:12px;width:220px;border-radius:12px"></div><p id="joinHint" style="display:none;font-size:clamp(18px,2vw,28px)">Telefonun kamerası ilə QR kodu skan edin və adınızı yazaraq qoşulun.</p></section>
@@ -63,6 +63,7 @@ button:hover{filter:brightness(1.08);transform:translateY(-2px)}
 <section id="game"><video id="questionMusic" src="./quiz-music.mp4" preload="auto" playsinline style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px"></video><div class="qno" id="qno"></div><div id="question"></div><div class="options" id="options"></div><div id="timer"></div><div id="message"></div></section>
 </main>
 <script>
+const yearText=document.getElementById('yearText');let showing2027=false;setInterval(()=>{showing2027=!showing2027;yearText.style.opacity='0';yearText.style.transform='translateY(12px)';setTimeout(()=>{yearText.textContent=showing2027?'2027':'2026';yearText.style.transform='translateY(0)';yearText.style.opacity='1';},650);},3500);
 const db=window.supabase.createClient('https://ymhzcqbaikrwygpcpzib.supabase.co','sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg');
 const $=id=>document.getElementById(id);let pin='',lastNo=0,tick=null,seconds=21,pollTimer=null,resultsShown=false;
 let musicAllowed=true,musicChannel=null;const questionMusic=$('questionMusic');function renderJoinQr(roomPin){const joinUrl='https://nights2026.github.io/music-quiz/participant.html?pin='+encodeURIComponent(roomPin);$('joinQr').style.display='block';$('joinHint').style.display='block';$('joinQr').replaceChildren();new QRCode($('joinQr'),{text:joinUrl,width:196,height:196,colorDark:'#10182b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
