@@ -52,7 +52,7 @@ status.textContent='Otaq yaradılır...';
 pin.textContent='';
 
 try{
-const {data,error}=await db.rpc('create_quiz_room',{p_quiz_id:1});
+const {data,error}=await db.rpc('create_quiz_room_v2',{p_quiz_id:1});
 if(error)throw error;
 
 const room=Array.isArray(data)?data[0]:data;
