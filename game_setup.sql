@@ -64,7 +64,7 @@ cross join (values
 (19,'Azərbaycan musiqisində balaban hansı növ alətdir?','Simli','Nəfəsli','Zərb','Klavişli','B'),
 (20,'“Leyli və Məcnun” operası ilk dəfə hansı ildə səhnələşdirilib?','1908','1918','1928','1938','A')
 ) as v(question_no,question_text,option_a,option_b,option_c,option_d,correct_option)
-where q.is_active = true and q.title ilike '%Azərbaycan musiqi%'
+where q.is_active = true
 on conflict (quiz_id, question_no) do nothing;
 
 create or replace function public.start_quiz_room(p_pin text)
