@@ -101,7 +101,27 @@ btn.addEventListener('click', async () => {
     pin.textContent = room.room_pin;
     status.textContent =
       hostName + ', oyun otağı yaradıldı!';
+const playersBox = document.getElementById('players');
 
+async function updatePlayers() {
+  const { data, error } = await db
+    .from('players')
+    .select('nickname')
+    .eq('room_id', room.id);
+
+  if (error) {
+    playersBox.textContent = 'Xəta: ' + error.message;
+    return;
+  }
+
+  playersBox.innerHTML = data.length
+    ? '<h3>Qoşulan iştirakçılar (' + data.length + ')</h3>' +
+      data.map(p => '<p>👤 ' + p.nickname + '</p>').join('')
+    : 'Hələ iştirakçı yoxdur.';
+}
+
+updatePlayers();
+setInterval(updatePlayers, 3000);
   } catch (error) {
     status.textContent = 'Xəta: ' + error.message;
   } finally {
