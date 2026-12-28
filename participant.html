@@ -22,11 +22,22 @@
 <p id="welcome"></p><p id="waitStatus" class="muted">Aparıcının oyuna başlaması gözlənilir.</p>
 <h3 id="playerCount">İştirakçılar</h3><ul id="players"></ul>
 <button id="leaveBtn">Bu səhifəni yenilə / çıx</button>
-</section></main>
+</section><section class="panel" id="gamePanel" hidden><h2 id="gameTitle">Oyun gözlənilir</h2><p id="gameQuestion"></p><div id="answerOptions"></div><p id="answerMessage"></p></section></main>
 <script>
 const db=window.supabase.createClient('https://ymhzcqbaikrwygpcpzib.supabase.co','sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg');
-const $=id=>document.getElementById(id);let roomId=null,pollTimer=null;
+const $=id=>document.getElementById(id);let roomId=null,pollTimer=null,gameTimer=null,currentQuestionNo=0,hasAnswered=false;
 function showError(message){$('message').textContent=message;}
+async function refreshGame(){
+ const pin=sessionStorage.getItem('quiz_pin'),nickname=sessionStorage.getItem('quiz_nickname');
+ if(!pin)return;
+ const {data,error}=await db.rpc('get_quiz_state',{p_pin:pin});
+ if(error){$('answerMessage').textContent='Oyun yenilənmədi: '+error.message;return;}
+ if(data.state==='waiting')return;
+ $('gamePanel').hidden=false;
+ if(data.state==='finished'){$('gameTitle').textContent='Oyun bitdi';$('gameQuestion').textContent='Bütün suallar tamamlandı.';$('answerOptions').replaceChildren();return;}
+ const q=data.current;if(!q)return;
+ if(currentQuestionNo!==q.question_no){currentQuestionNo=q.question_no;hasAnswered=false;$('answerMessage').textContent='';$('gameTitle').textContent='Sual '+q.question_no;$('gameQuestion').textContent=q.question;$('answerOptions').replaceChildren();Object.entries(q.options).forEach(([key,value])=>{const b=document.createElement('button');b.textContent=key+'. '+value;b.onclick=async()=>{if(hasAnswered)return;hasAnswered=true;const {data:result,error:answerError}=await db.rpc('submit_quiz_answer',{p_pin:pin,p_nickname:nickname,p_answer:key});$('answerMessage').textContent=answerError?'Xəta: '+answerError.message:(result.accepted?'Cavab qəbul edildi.':'Bu suala artıq cavab vermisiniz.');Array.from($('answerOptions').children).forEach(x=>x.disabled=true);};$('answerOptions').append(b);});}
+}
 async function refreshPlayers(){
  if(!roomId)return;
  const {data,error}=await db.from('players').select('nickname').eq('room_id',roomId).order('id',{ascending:true});
@@ -45,7 +56,7 @@ $('joinBtn').addEventListener('click',async()=>{
   const {data,error}=await db.rpc('join_game_room',{p_pin:pin,p_nickname:nickname});
   if(error)throw error;
   if(!data||!data.player_id||!data.room_id||!data.session_token)throw new Error('Server cavabı natamamdır. Yenidən cəhd edin.');
-  roomId=data.room_id;
+  roomId=data.room_id;sessionStorage.setItem('quiz_pin',pin);
   sessionStorage.setItem('quiz_player_id',String(data.player_id));
   sessionStorage.setItem('quiz_room_id',String(data.room_id));
   sessionStorage.setItem('quiz_session_token',data.session_token);
@@ -53,9 +64,9 @@ $('joinBtn').addEventListener('click',async()=>{
   $('joinPanel').hidden=true;$('waitingPanel').hidden=false;
   $('roomPin').textContent=pin;$('welcome').textContent='Xoş gəldin, '+(data.nickname||nickname)+'!';
   $('waitStatus').textContent='Aparıcının oyuna başlaması gözlənilir.';
-  await refreshPlayers();pollTimer=setInterval(refreshPlayers,3000);
+  await refreshPlayers();pollTimer=setInterval(refreshPlayers,3000);await refreshGame();gameTimer=setInterval(refreshGame,2500);
  }catch(e){showError('Qoşulmaq mümkün olmadı: '+(e.message||e));}
  finally{$('joinBtn').disabled=false;}
 });
-$('leaveBtn').addEventListener('click',()=>{if(pollTimer)clearInterval(pollTimer);sessionStorage.removeItem('quiz_player_id');sessionStorage.removeItem('quiz_room_id');sessionStorage.removeItem('quiz_session_token');sessionStorage.removeItem('quiz_nickname');location.reload();});
+$('leaveBtn').addEventListener('click',()=>{if(pollTimer)clearInterval(pollTimer);if(gameTimer)clearInterval(gameTimer);sessionStorage.removeItem('quiz_pin');sessionStorage.removeItem('quiz_player_id');sessionStorage.removeItem('quiz_room_id');sessionStorage.removeItem('quiz_session_token');sessionStorage.removeItem('quiz_nickname');location.reload();});
 </script></body></html>
