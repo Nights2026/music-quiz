@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azərbaycan Musiqi Quiz — İştirakçı</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#101329;color:#fff;font-family:Arial,sans-serif}main{max-width:620px;margin:auto}.panel{background:#202746;border-radius:16px;padding:22px;margin:16px 0}h1{color:#ffd166}input,button{width:100%;padding:15px;margin:9px 0;border:0;border-radius:10px;font-size:17px}button{background:#ffd166;color:#17182c;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}#message{white-space:pre-wrap;color:#9fe7b0}#roomPin{font-size:38px;color:#ffd166}li{padding:7px}.muted{color:#b9c3df}
+</style></head>
+<body><main>
+<h1>🎵 Azərbaycan Musiqi Quiz</h1>
+<section class="panel" id="joinPanel">
+<h2>📱 Oyuna qoşul</h2>
+<input id="nickname" maxlength="30" autocomplete="nickname" placeholder="Adınızı daxil edin">
+<input id="pin" inputmode="numeric" maxlength="6" placeholder="6 rəqəmli PIN">
+<button id="joinBtn">Oyuna qoşul</button>
+<p id="message">Aparıcının verdiyi PIN-i daxil edin.</p>
+</section>
+<section class="panel" id="waitingPanel" hidden>
+<h2>Qoşulma uğurludur!</h2>
+<p>Otaq PIN-i:</p><div id="roomPin"></div>
+<p id="welcome"></p><p id="waitStatus" class="muted">Aparıcının oyuna başlaması gözlənilir.</p>
+<h3 id="playerCount">İştirakçılar</h3><ul id="players"></ul>
+<button id="leaveBtn">Bu səhifəni yenilə / çıx</button>
+</section></main>
+<script>
+const db=window.supabase.createClient('https://ymhzcqbaikrwygpcpzib.supabase.co','sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg');
+const $=id=>document.getElementById(id);let roomId=null,pollTimer=null;
+function showError(message){$('message').textContent=message;}
+async function refreshPlayers(){
+ if(!roomId)return;
+ const {data,error}=await db.from('players').select('nickname').eq('room_id',roomId).order('id',{ascending:true});
+ if(error){$('waitStatus').textContent='İştirakçı siyahısı yenilənmədi: '+error.message;return;}
+ const list=$('players');list.replaceChildren();
+ (data||[]).forEach(p=>{const li=document.createElement('li');li.textContent='👤 '+p.nickname;list.append(li);});
+ $('playerCount').textContent='İştirakçılar ('+(data||[]).length+')';
+ if(!(data||[]).length){const li=document.createElement('li');li.textContent='Siyahı hələ boşdur.';list.append(li);}
+}
+$('joinBtn').addEventListener('click',async()=>{
+ const nickname=$('nickname').value.trim(),pin=$('pin').value.trim();
+ if(!nickname){showError('Adınızı daxil edin.');return;}
+ if(!/^\d{6}$/.test(pin)){showError('PIN 6 rəqəm olmalıdır.');return;}
+ $('joinBtn').disabled=true;showError('Qoşulma yoxlanılır...');
+ try{
+  const {data,error}=await db.rpc('join_game_room',{p_pin:pin,p_nickname:nickname});
+  if(error)throw error;
+  if(!data||!data.player_id||!data.room_id||!data.session_token)throw new Error('Server cavabı natamamdır. Yenidən cəhd edin.');
+  roomId=data.room_id;
+  sessionStorage.setItem('quiz_player_id',String(data.player_id));
+  sessionStorage.setItem('quiz_room_id',String(data.room_id));
+  sessionStorage.setItem('quiz_session_token',data.session_token);
+  sessionStorage.setItem('quiz_nickname',data.nickname||nickname);
+  $('joinPanel').hidden=true;$('waitingPanel').hidden=false;
+  $('roomPin').textContent=pin;$('welcome').textContent='Xoş gəldin, '+(data.nickname||nickname)+'!';
+  $('waitStatus').textContent='Aparıcının oyuna başlaması gözlənilir.';
+  await refreshPlayers();pollTimer=setInterval(refreshPlayers,3000);
+ }catch(e){showError('Qoşulmaq mümkün olmadı: '+(e.message||e));}
+ finally{$('joinBtn').disabled=false;}
+});
+$('leaveBtn').addEventListener('click',()=>{if(pollTimer)clearInterval(pollTimer);sessionStorage.removeItem('quiz_player_id');sessionStorage.removeItem('quiz_room_id');sessionStorage.removeItem('quiz_session_token');sessionStorage.removeItem('quiz_nickname');location.reload();});
+</script></body></html>
