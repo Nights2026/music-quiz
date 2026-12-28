@@ -12,7 +12,7 @@
 <section class="panel" id="joinPanel">
 <h2>📱 Oyuna qoşul</h2>
 <input id="nickname" maxlength="30" autocomplete="nickname" placeholder="Adınızı daxil edin">
-<input id="pin" inputmode="numeric" maxlength="6" placeholder="6 rəqəmli PIN">
+<input id="pin" inputmode="numeric" maxlength="4" placeholder="4 rəqəmli PIN">
 <button id="joinBtn">Oyuna qoşul</button>
 <p id="message">Aparıcının verdiyi PIN-i daxil edin.</p>
 </section>
@@ -26,7 +26,7 @@
 <script>
 const db=window.supabase.createClient('https://ymhzcqbaikrwygpcpzib.supabase.co','sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg');
 const $=id=>document.getElementById(id);let roomId=null,pollTimer=null,gameTimer=null,currentQuestionNo=0,hasAnswered=false;
-const pinFromQr=new URLSearchParams(location.search).get('pin');if(pinFromQr&&/^\\d{6}$/.test(pinFromQr))$('pin').value=pinFromQr;
+const pinFromQr=new URLSearchParams(location.search).get('pin');if(pinFromQr&&/^\d{4}$/.test(pinFromQr))$('pin').value=pinFromQr;
 function showError(message){$('message').textContent=message;}
 async function refreshGame(){
  const pin=sessionStorage.getItem('quiz_pin'),nickname=sessionStorage.getItem('quiz_nickname');
@@ -51,7 +51,7 @@ async function refreshPlayers(){
 $('joinBtn').addEventListener('click',async()=>{
  const nickname=$('nickname').value.trim(),pin=$('pin').value.trim();
  if(!nickname){showError('Adınızı daxil edin.');return;}
- if(!/^\d{6}$/.test(pin)){showError('PIN 6 rəqəm olmalıdır.');return;}
+ if(!/^\d{6}$/.test(pin)){showError('PIN 4 rəqəm olmalıdır.');return;}
  $('joinBtn').disabled=true;showError('Qoşulma yoxlanılır...');
  try{
   const {data,error}=await db.rpc('join_game_room',{p_pin:pin,p_nickname:nickname});
