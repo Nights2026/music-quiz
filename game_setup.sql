@@ -67,7 +67,7 @@ begin
   on conflict(room_id) do update set question_no=1,started=true,finished=false,updated_at=now();
   update public.game_rooms set status='active' where id=r.id;
   select jsonb_build_object('question_no',question_no,'question',question_text,
-    'options',jsonb_build_object('A',option_a,'B',option_b,'C',option_c,'D',option_d))
+    'options',jsonb_build_object('A',option_a,'B',option_b,'C',option_c,'D',option_d),'correct_option',correct_option)
   into first_q from public.quiz_live_questions where quiz_id=r.quiz_id and question_no=1;
   return jsonb_build_object('room_id',r.id,'state','started','current',first_q);
 end $$;
@@ -103,7 +103,7 @@ begin
   update public.quiz_live_state set question_no=question_no+1,updated_at=now()
     where room_id=r.id returning * into s;
   select jsonb_build_object('question_no',question_no,'question',question_text,
-    'options',jsonb_build_object('A',option_a,'B',option_b,'C',option_c,'D',option_d))
+    'options',jsonb_build_object('A',option_a,'B',option_b,'C',option_c,'D',option_d),'correct_option',correct_option)
   into next_q from public.quiz_live_questions where quiz_id=r.quiz_id and question_no=s.question_no;
   return jsonb_build_object('state','active','current',next_q);
 end $$;
