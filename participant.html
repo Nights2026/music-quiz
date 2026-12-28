@@ -51,7 +51,7 @@ async function refreshPlayers(){
 $('joinBtn').addEventListener('click',async()=>{
  const nickname=$('nickname').value.trim(),pin=$('pin').value.trim();
  if(!nickname){showError('Adınızı daxil edin.');return;}
- if(!/^\d{6}$/.test(pin)){showError('PIN 4 rəqəm olmalıdır.');return;}
+ if(!/^\d{4}$/.test(pin)){showError('PIN 4 rəqəm olmalıdır.');return;}
  $('joinBtn').disabled=true;showError('Qoşulma yoxlanılır...');
  try{
   const {data,error}=await db.rpc('join_game_room',{p_pin:pin,p_nickname:nickname});
