@@ -26,6 +26,7 @@
 <script>
 const db=window.supabase.createClient('https://ymhzcqbaikrwygpcpzib.supabase.co','sb_publishable_siweAcmvzZIiB_zJrwegVA_K1uvMohg');
 const $=id=>document.getElementById(id);let roomId=null,pollTimer=null,gameTimer=null,currentQuestionNo=0,hasAnswered=false;
+const pinFromQr=new URLSearchParams(location.search).get('pin');if(pinFromQr&&/^\\d{6}$/.test(pinFromQr))$('pin').value=pinFromQr;
 function showError(message){$('message').textContent=message;}
 async function refreshGame(){
  const pin=sessionStorage.getItem('quiz_pin'),nickname=sessionStorage.getItem('quiz_nickname');
