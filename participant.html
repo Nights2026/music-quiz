@@ -69,5 +69,7 @@ $('joinBtn').addEventListener('click',async()=>{
  }catch(e){showError('Qoşulmaq mümkün olmadı: '+(e.message||e));}
  finally{$('joinBtn').disabled=false;}
 });
+async function resumeParticipant(){const pin=sessionStorage.getItem('quiz_pin'),nickname=sessionStorage.getItem('quiz_nickname'),savedRoomId=sessionStorage.getItem('quiz_room_id');if(!pin||!nickname||!savedRoomId)return;roomId=Number(savedRoomId);$('joinPanel').hidden=true;$('waitingPanel').hidden=false;$('roomPin').textContent=pin;$('welcome').textContent='Xoş gəldin, '+nickname+'!';$('waitStatus').textContent='Oyuna yenidən qoşulursunuz...';await refreshPlayers();await refreshGame();if(pollTimer)clearInterval(pollTimer);if(gameTimer)clearInterval(gameTimer);pollTimer=setInterval(refreshPlayers,3000);gameTimer=setInterval(refreshGame,2500);}
+resumeParticipant();
 $('leaveBtn').addEventListener('click',()=>{if(pollTimer)clearInterval(pollTimer);if(gameTimer)clearInterval(gameTimer);sessionStorage.removeItem('quiz_pin');sessionStorage.removeItem('quiz_player_id');sessionStorage.removeItem('quiz_room_id');sessionStorage.removeItem('quiz_session_token');sessionStorage.removeItem('quiz_nickname');location.reload();});
 </script></body></html>
