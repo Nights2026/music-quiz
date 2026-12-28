@@ -1,6 +1,10 @@
--- Azərbaycan Musiqi Quiz: 20 sual
+-- Azərbaycan Musiqi Quiz: 10 sual
 -- Supabase SQL Editor-də bu faylı bütöv Run edin.
--- Aktiv viktorinalara 1–20-ci sualları əlavə edir / yeniləyir.
+-- Aktiv viktorina üçün sual sayını dəqiq 10 edir: 1–10 yenilənir, 10-dan sonrakılar silinir.
+
+delete from public.quiz_live_questions
+where quiz_id in (select id from public.quizzes where is_active = true)
+  and question_no > 10;
 
 insert into public.quiz_live_questions
 (quiz_id, question_no, question_text, option_a, option_b, option_c, option_d, correct_option)
@@ -16,17 +20,7 @@ cross join (values
 (7,'Azərbaycan musiqisinin beşiyi kimi tanınan şəhər hansıdır?','Gəncə','Şuşa','Şəki','Lənkəran','B'),
 (8,'“Şur” simfonik muğamının bəstəkarı kimdir?','Fikrət Əmirov','Qara Qarayev','Niyazi','Vasif Adıgözəlov','A'),
 (9,'“Yeddi gözəl” baletinin bəstəkarı kimdir?','Üzeyir Hacıbəyli','Qara Qarayev','Arif Məlikov','Soltan Hacıbəyov','B'),
-(10,'“Arşın mal alan” hansı janrda yazılıb?','Opera','Balet','Operetta','Simfoniya','C'),
-(11,'Məşhur Azərbaycan dirijoru Niyazinin tam adı hansıdır?','Niyazi Zülfüqar oğlu Tağızadə-Hacıbəyov','Niyazi Məmmədov','Niyazi Əmirov','Niyazi Qarayev','A'),
-(12,'“Bülbül” təxəllüsü ilə tanınan sənətkar hansı sahədə məşhurlaşıb?','Opera və vokal ifaçılığı','Rəssamlıq','Tar ifaçılığı','Bəstəkarlıq','A'),
-(13,'“Qaynana” filmində mahnıları ilə yadda qalan məşhur müğənni kimdir?','Rəşid Behbudov','Şövkət Ələkbərova','Müslüm Maqomayev','Alim Qasımov','B'),
-(14,'“Azərbaycan” mahnısının məşhur ifaçılarından biri kimdir?','Rəşid Behbudov','Bəhram Nəsibov','Aşıq Ələsgər','Hacıbaba Hüseynov','A'),
-(15,'Muğam ifaçılığı ilə beynəlxalq səviyyədə tanınan xanəndə kimdir?','Alim Qasımov','Polad Bülbüloğlu','Emin Sabitoğlu','Oqtay Rəcəbov','A'),
-(16,'Azərbaycan “Eurovision” mahnı müsabiqəsini hansı ildə qazanıb?','2009','2010','2011','2012','C'),
-(17,'2011-ci ildə Azərbaycana “Eurovision” qələbəsi qazandıran duet hansıdır?','TuralTuranX','Ell & Nikki','Dihaj','Aysel & Arash','B'),
-(18,'Azərbaycan Dövlət Himninin musiqisinin müəllifi kimdir?','Qara Qarayev','Üzeyir Hacıbəyli','Fikrət Əmirov','Tofiq Quliyev','B'),
-(19,'Aşağıdakılardan hansı Azərbaycan muğamının adıdır?','Cahargah','Vals','Tango','Polka','A'),
-(20,'“Mən səni araram” mahnısının bəstəkarı kimdir?','Emin Sabitoğlu','Tofiq Quliyev','Rauf Hacıyev','Cahangir Cahangirov','A')
+(10,'“Arşın mal alan” hansı janrda yazılıb?','Opera','Balet','Operetta','Simfoniya','C')
 ) as v(question_no,question_text,option_a,option_b,option_c,option_d,correct_option)
 where q.is_active = true
 on conflict (quiz_id, question_no) do update set
