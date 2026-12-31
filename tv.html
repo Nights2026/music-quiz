@@ -104,19 +104,21 @@ body:not(.question-mode):not(.qr-mode):not(.results-mode) main{padding:18px 12px
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(38px,min(8.5vw,7.5vh),66px)!important;line-height:1.12}
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #yearText{font-size:clamp(90px,min(23vw,18vh),170px)!important}
 }
-/* HARD LIMIT: exactly three greeting lines; never wrap an individual line */
+/* EXACTLY THREE FIXED LINES — fit the longest line on the TV */
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{
-  width:100%;max-width:1800px!important;height:auto;min-height:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:.08em;padding-inline:clamp(8px,1.5vw,24px)!important;
+  width:100%;max-width:none!important;height:auto;min-height:0;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  gap:.06em;padding:0 8px!important;margin:0 auto!important;
   text-align:center;line-height:1.04!important;
-  font-size:clamp(38px,5.8vw,112px)!important;font-weight:900!important;
+  font-size:clamp(28px,4.5vw,86px)!important;font-weight:900!important;
 }
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting span{
-  display:block;white-space:nowrap;max-width:100%;font-size:1em;line-height:inherit;
+  display:block!important;width:max-content!important;max-width:none!important;
+  white-space:nowrap!important;overflow:visible!important;
+  font-size:1em!important;line-height:1.04!important;
 }
 @media(max-width:700px){
-  body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(27px,5.8vw,42px)!important}
+ body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(20px,4.5vw,31px)!important}
 }
 </style></head>
 <body>
