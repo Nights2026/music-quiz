@@ -104,8 +104,20 @@ body:not(.question-mode):not(.qr-mode):not(.results-mode) main{padding:18px 12px
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(38px,min(8.5vw,7.5vh),66px)!important;line-height:1.12}
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #yearText{font-size:clamp(90px,min(23vw,18vh),170px)!important}
 }
-/* Keep the greeting to at most three balanced lines */
-body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{width:100%;max-width:1800px!important;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;padding-inline:clamp(10px,2vw,32px)!important;text-align:center;text-wrap:balance;overflow-wrap:normal;line-height:1.04!important;font-size:clamp(42px,min(8.2vw,13vh),150px)!important;font-weight:900!important}
+/* HARD LIMIT: exactly three greeting lines; never wrap an individual line */
+body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{
+  width:100%;max-width:1800px!important;height:auto;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.08em;padding-inline:clamp(8px,1.5vw,24px)!important;
+  text-align:center;line-height:1.04!important;
+  font-size:clamp(38px,5.8vw,112px)!important;font-weight:900!important;
+}
+body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting span{
+  display:block;white-space:nowrap;max-width:100%;font-size:1em;line-height:inherit;
+}
+@media(max-width:700px){
+  body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(27px,5.8vw,42px)!important}
+}
 </style></head>
 <body>
 <main>
