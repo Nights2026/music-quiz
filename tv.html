@@ -65,7 +65,11 @@ body.qr-mode #gameJoinQr{display:block!important;width:max-content!important;max
 body.qr-mode #gameJoinQr canvas,body.qr-mode #gameJoinQr img{display:block;width:min(54vh,72vw,420px)!important;height:auto!important;max-width:100%}
 body.qr-mode #tvPlayers{display:block!important;width:min(92vw,900px);max-width:900px;margin:0 auto;padding:clamp(10px,1.5vw,18px);text-align:center}
 body.qr-mode #tvPlayers h3{font-size:clamp(20px,2.4vw,32px);margin-bottom:10px}
-body.qr-mode #tvPlayersList li{font-size:clamp(24px,2.8vw,40px);padding:clamp(12px,1.5vw,20px) clamp(20px,2.2vw,30px)}
+body.qr-mode #gameJoinQr canvas,body.qr-mode #gameJoinQr img{width:min(40vh,62vw,340px)!important;height:auto!important;max-width:100%}
+body.qr-mode #tvPlayers{width:min(96vw,1500px);padding:8px 12px;margin:0 auto}
+body.qr-mode #tvPlayers h3{font-size:clamp(18px,2vw,28px);margin:0 0 8px}
+body.qr-mode #tvPlayersList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 8px;width:100%;max-height:42vh;overflow:hidden}
+body.qr-mode #tvPlayersList li{min-width:0;max-width:none;width:100%;padding:7px 8px;border-radius:9px;font-size:clamp(13px,1.45vw,22px);line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
 /* NEW YEAR PREMIUM THEME */
