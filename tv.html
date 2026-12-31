@@ -96,9 +96,9 @@ body:not(.question-mode) #yearText{font-size:clamp(105px,min(28vw,22vh),190px)!i
 }
 /* INTRO SCREEN LAYOUT: keep greeting and year together, centered and readable */
 body:not(.question-mode):not(.qr-mode):not(.results-mode){height:100vh;min-height:100vh;padding:0;overflow:hidden}
-body:not(.question-mode):not(.qr-mode):not(.results-mode) main{width:100vw;height:100vh;min-height:100vh;max-width:none;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;gap:clamp(4px,1.2vh,16px);padding:clamp(18px,3.5vh,42px) clamp(20px,4vw,64px)}
-body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{width:100%;max-width:1600px;min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;margin:0;font-size:clamp(48px,min(6.8vw,10.5vh),112px)!important;line-height:1.12;overflow-wrap:normal}
-body:not(.question-mode):not(.qr-mode):not(.results-mode) #yearText{font-size:clamp(112px,min(17vw,24vh),260px)!important;line-height:.95!important;margin:0 0 clamp(8px,2vh,22px)!important}
+body:not(.question-mode):not(.qr-mode):not(.results-mode) main{width:100vw;height:100vh;min-height:100vh;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,16px);padding:clamp(18px,3.5vh,42px) clamp(20px,4vw,64px)}
+body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{width:100%;max-width:1600px;min-height:0;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;margin:0;font-size:clamp(48px,min(6.8vw,10.5vh),112px)!important;line-height:1.12;overflow-wrap:normal}
+body:not(.question-mode):not(.qr-mode):not(.results-mode) #yearText{display:block;width:100%;text-align:center;justify-self:center;align-self:center;font-size:clamp(112px,min(17vw,24vh),260px)!important;line-height:.95!important;margin:0!important}
 @media(max-width:700px){
 body:not(.question-mode):not(.qr-mode):not(.results-mode) main{padding:18px 12px;gap:8px}
 body:not(.question-mode):not(.qr-mode):not(.results-mode) #newYearGreeting{font-size:clamp(38px,min(8.5vw,7.5vh),66px)!important;line-height:1.12}
