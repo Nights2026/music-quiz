@@ -90,7 +90,7 @@ button:hover{filter:brightness(1.08);transform:translateY(-2px)}
 </style></head>
 <body>
 <main>
-<div id="introMusicPlayer" style="position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:0;pointer-events:none"></div>
+<audio id="introMusic" src="https://raw.githubusercontent.com/Nights2026/music-quiz/main/Elnar%C9%99%20X%C9%99lilova%20%E2%80%94%20Yeni%20%C4%B0l%20G%C9%99ldi%20(R%C9%99smi%20Audio).mp3" preload="auto" loop style="position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:0;pointer-events:none"></audio>
 <div id="newYearGreeting">Dünya Azərbaycanlılarının Həmrəyliyi Günü və Yeni iliniz mübarək!</div>
 <div id="yearText" style="color:#ffd166;font-size:clamp(90px,22vw,260px);font-weight:900;text-align:center;line-height:1;margin:0 0 28px;text-shadow:0 5px 28px #000;transition:opacity .65s ease,transform .65s ease">2026</div>
 <div style="position:fixed;right:18px;bottom:12px;color:rgba(255,255,255,.72);font-size:clamp(12px,1.4vw,18px);font-weight:700;letter-spacing:.4px;text-shadow:0 2px 8px #000;z-index:5;pointer-events:none">Powered by Aslan Kəngərli</div>
@@ -102,12 +102,12 @@ button:hover{filter:brightness(1.08);transform:translateY(-2px)}
 </main>
 <script>
 let ytPlayer=null,ytReady=false,pendingYoutubeQuestion=null,youtubeStopTimer=null;
-let introMusicPlayer=null,introMusicStopped=false;
+let introMusicStopped=false;const introMusic=document.getElementById('introMusic');
 window.onYouTubeIframeAPIReady=function(){
 ytPlayer=new YT.Player('youtubePlayer',{height:'200',width:'320',videoId:'',playerVars:{autoplay:0,controls:1,playsinline:1,rel:0},events:{onReady:function(){ytReady=true;if(pendingYoutubeQuestion){const q=pendingYoutubeQuestion;pendingYoutubeQuestion=null;playYoutubeQuestion(q);}},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){if(youtubeStopTimer)clearTimeout(youtubeStopTimer);$('youtubeStatus').textContent='Musiqi səslənir — 20 saniyə';youtubeStopTimer=setTimeout(stopYoutubeQuestion,20000);}},onError:function(){$('youtubeStatus').textContent='Bu video TV pleyerində açıla bilmədi. Başqa rəsmi video seçilməlidir.';}}});
-introMusicPlayer=new YT.Player('introMusicPlayer',{height:'1',width:'1',videoId:'7gh4VbbXyRo',playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},events:{onReady:function(e){if(!introMusicStopped){try{e.target.setVolume(75);e.target.playVideo();}catch(err){console.log('Intro music autoplay blocked:',err);}}}}});
+
 };
-function stopIntroMusic(){introMusicStopped=true;if(introMusicPlayer){try{introMusicPlayer.stopVideo();}catch(e){}}}
+function startIntroMusic(){if(introMusicStopped||!introMusic)return;introMusic.volume=0.8;const p=introMusic.play();if(p&&p.catch)p.catch(()=>{console.log('Brauzer avtomatik səsi blokladı; TV ekranına bir dəfə toxunmaq lazımdır.');});}function stopIntroMusic(){introMusicStopped=true;if(introMusic){introMusic.pause();introMusic.currentTime=0;}}window.addEventListener('load',startIntroMusic);document.addEventListener('click',startIntroMusic,{once:true});
 (function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);})();
 function stopYoutubeQuestion(){if(youtubeStopTimer){clearTimeout(youtubeStopTimer);youtubeStopTimer=null;}if(ytPlayer&&ytReady){try{ytPlayer.stopVideo();}catch(e){}}const w=$('youtubeMusicWrap');if(w)w.style.display='none';}
 function playYoutubeQuestion(q){stopQuestionAudio();stopSuspenseMusic();$('youtubeMusicWrap').style.display='block';if(!ytReady||!ytPlayer){pendingYoutubeQuestion=q;$('youtubeStatus').textContent='YouTube pleyeri yüklənir...';return;}const start=Math.max(0,Number(q.youtube_start_seconds)||0);$('youtubeStatus').textContent='Avtomatik başlamasa, pleyerdə Play düyməsinə toxunun.';try{ytPlayer.loadVideoById({videoId:q.youtube_video_id,startSeconds:start,endSeconds:start+20});}catch(e){$('youtubeStatus').textContent='Musiqi başlatmaq mümkün olmadı: '+e.message;}}
