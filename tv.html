@@ -37,8 +37,12 @@ body.question-mode main{width:100vw;max-width:none;min-height:100vh;display:flex
 body.question-mode #game{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:100vh;border:0;border-radius:0;padding:clamp(20px,4vw,64px);background:linear-gradient(145deg,rgba(21,65,55,.98),rgba(8,24,42,.99));box-shadow:none}
 body.question-mode #question{width:100%;max-width:1500px;text-align:center;font-size:clamp(36px,6vw,92px);margin:2vh auto 4vh;line-height:1.16}
 body.question-mode .qno{font-size:clamp(20px,2.5vw,34px);margin-bottom:2vh}
-body.question-mode .options{width:min(1250px,100%);gap:clamp(14px,2vw,28px)}
-body.question-mode .option{text-align:center;font-size:clamp(25px,3.2vw,48px);padding:clamp(20px,3vw,38px)}
+body.question-mode .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:clamp(16px,2.2vw,32px);margin:0 auto}
+body.question-mode .option{width:100%;min-height:clamp(90px,15vh,180px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(28px,4vw,58px);line-height:1.18;padding:clamp(22px,3vw,44px);overflow-wrap:anywhere}
+body.question-mode .option b{flex:0 0 auto}
+body.question-mode #question{max-width:none;width:100%;font-size:clamp(38px,6.5vw,100px)}
+body.question-mode #timer{margin-top:3vh}
+
 body.question-mode #timer{font-size:clamp(28px,3.5vw,48px);margin:3vh 0 0}
 body.question-mode #message{font-size:clamp(22px,3vw,40px)}
 body.question-mode #tvPlayers{display:none!important}
